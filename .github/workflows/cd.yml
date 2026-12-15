@@ -12,6 +12,9 @@ jobs:
         contents: 'read'
         id-token: 'write'
 
+      env:
+        DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
       steps:
         - name: Check out code
           uses: actions/checkout@v6
@@ -26,6 +29,9 @@ jobs:
 
         - name: Build app
           run: npm run build
+
+        - name: Run DB Migrations
+          run: npm run db:migrate
 
         - id: 'auth'
           uses: 'google-github-actions/auth@v2'
